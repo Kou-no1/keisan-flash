@@ -12,8 +12,52 @@ footer{text-align:center;padding:20px;font-size:14px;color:var(--muted)}#toast{p
 @media(max-width:600px){.header-inner{padding:10px 13px}.brand-text small{font-size:11px}.mark{width:36px;height:36px;font-size:23px}.full{font-size:13px;padding:6px 8px}.nav{margin-bottom:16px;gap:4px}.trail{gap:4px}.step{font-size:12px;gap:4px}.stepnum{width:23px;height:23px}.back{font-size:15px;padding:3px}.operations{gap:10px}.op-button{min-height:138px;padding:9px 15px}.chev{right:10px}.levels{grid-template-columns:1fr;gap:9px}.level-button{min-height:82px;padding:13px 35px 13px 15px;gap:3px}.advanced-button,.resume{flex-direction:column;gap:3px;padding:12px 34px}.play-meta strong{font-size:18px}.problem{min-height:200px}.keypad{gap:6px}.key{min-height:46px}.keyboard{display:none}.play-controls .primary,.play-controls .secondary{font-size:20px;padding:10px}.answer-entry{gap:6px;margin-top:10px}.answer-entry input{width:65%}.sample{font-size:clamp(30px,8vw,53px)}}@media(min-width:1000px){body[data-screen=play] .shell{max-width:1250px}body[data-screen=play] .problem{min-height:min(49vh,480px)}body[data-screen=play] .equation{font-size:clamp(64px,9vw,140px)}body[data-screen=play] .long .equation{font-size:clamp(50px,7vw,95px)}body[data-screen=play] .very-long .equation{font-size:clamp(45px,5vw,80px)}}
 @media(max-height:700px) and (orientation:landscape){body[data-screen=play] .shell{padding-top:8px}body[data-screen=play] .nav{margin-bottom:5px;min-height:35px}body[data-screen=play] .problem{min-height:160px;padding:8px}.keyboard{display:none}.solution{font-size:clamp(45px,8vw,90px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Stable flash layout: the equation never shifts when the answer is revealed. */
+body[data-screen=play]{overflow-anchor:none}
+body[data-screen=play] .nav{min-height:45px}
+.problem{
+ --question-size:clamp(32px,9.8vw,110px);
+ --answer-size:clamp(57px,12vw,138px);
+ container-type:inline-size;
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ gap:clamp(8px,1.2vw,14px);padding:clamp(16px,2.5vw,28px) 12px;
+ min-height:0;
+}
+.problem .status{line-height:1.45;min-height:1.45em;white-space:nowrap}
+.problem .equation{font-size:var(--question-size);line-height:1.35;min-height:1.35em;white-space:nowrap;max-width:100%;margin:0}
+.problem .answer-slot{
+ font-size:var(--answer-size);min-height:1.24em;height:1.24em;width:100%;
+ display:flex;justify-content:center;align-items:flex-start;flex:none;
+}
+.problem .solution{font-size:inherit;line-height:1.24;white-space:nowrap;max-width:100%;overflow-wrap:normal}
+.problem.remainder-problem{--answer-size:clamp(36px,7vw,80px)}
+.problem .your-answer{font-size:clamp(15px,2.1vw,19px);line-height:1.4;min-height:2.8em;max-width:100%;overflow-wrap:anywhere}
+.hint-area{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:12px}
+.hint-area:empty{display:none}
+.keypad .key:disabled{opacity:.45;cursor:default}
+.keypad .key:disabled:active{transform:none}
+.answer-entry input:disabled{opacity:1;-webkit-text-fill-color:var(--ink);color:var(--ink);background:#f5f6f8}
+@supports (font-size:1cqw){
+ .problem .equation{font-size:min(var(--question-size),calc(100cqw / var(--question-width)))}
+ .problem .answer-slot{font-size:min(var(--answer-size),calc(100cqw / var(--answer-width)))}
+}
+@media(min-width:1000px){
+ body[data-screen=play] .problem{--question-size:clamp(64px,9vw,140px);min-height:0}
+}
+@media(max-width:600px){
+ .problem{min-height:0;padding:15px 10px}
+ .input-problem{--question-size:clamp(30px,8vw,65px);--answer-size:clamp(40px,9vw,70px);gap:5px}
+ .input-problem.remainder-problem{--answer-size:clamp(30px,6.5vw,60px)}
+ .problem .your-answer{min-height:1.4em}
+}
+@media(max-height:700px) and (orientation:landscape){
+ body[data-screen=play] .nav{min-height:35px}
+ body[data-screen=play] .problem{padding:8px 12px;min-height:0;--question-size:clamp(32px,8vw,90px);--answer-size:clamp(45px,8vw,90px);gap:6px}
+ body[data-screen=play] .problem.remainder-problem{--answer-size:clamp(32px,6vw,70px)}
+}
 </style></head>
-<body><header><div class="header-inner"><button id="brand" class="brand" type="button" aria-label="けいさんフラッシュ ホーム"><span class="mark" aria-hidden="true">⚡</span><span class="brand-text">けいさんフラッシュ<small>まなびたね</small></span></button><button id="full" class="full" type="button">⛶ 全画面</button></div></header><div class="shell"><nav class="nav" aria-label="れんしゅうの ステップ"><button id="back" class="back" type="button" hidden>‹ もどる</button><div id="trail" class="trail"></div></nav><main id="app"></main></div><footer>まなびたね ｜ けいさんフラッシュ v1.0</footer><div id="toast" role="status"></div><script>function buildCatalog(){
+<body><header><div class="header-inner"><button id="brand" class="brand" type="button" aria-label="けいさんフラッシュ ホーム"><span class="mark" aria-hidden="true">⚡</span><span class="brand-text">けいさんフラッシュ<small>まなびたね</small></span></button><button id="full" class="full" type="button">⛶ 全画面</button></div></header><div class="shell"><nav class="nav" aria-label="れんしゅうの ステップ"><button id="back" class="back" type="button" hidden>‹ もどる</button><div id="trail" class="trail"></div></nav><main id="app"></main></div><footer>まなびたね ｜ けいさんフラッシュ v1.0.1</footer><div id="toast" role="status"></div><script>function buildCatalog(){
  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
  const frac=(a,b)=>{const g=gcd(a,b);return b===g?String(a/g):a/g+"/"+b/g};
@@ -98,6 +142,14 @@ function buildQueue(level,count){
  const safe=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const pretty=s=>String(s).replace(","," あまり ");
  const q=()=>queue[index];
+ // Use a single font size for every question and every answer in a session.
+ // Conservative character widths prevent long expressions from wrapping.
+ const emWidth=s=>Array.from(String(s)).reduce((w,c)=>w+(/\s/.test(c)?.36:/[0-9]/.test(c)?.7:/[.,/]/.test(c)?.45:c.charCodeAt(0)>255?1.08:.85),0);
+ function sessionSizing(){
+  const questionWidth=Math.max(1,...queue.map(x=>emWidth(x.prompt)));
+  const answerWidth=Math.max(1,...queue.map(x=>emWidth(pretty(x.answer))));
+  return ' style="--question-width:'+questionWidth.toFixed(2)+';--answer-width:'+answerWidth.toFixed(2)+'"';
+ }
  const active=()=>screen==="play";
  const save=()=>{last={op:op.id,level:level.id,settings:{...settings}};try{localStorage.setItem("keisan-flash-v1",JSON.stringify(last))}catch{}};
  try{const x=JSON.parse(localStorage.getItem("keisan-flash-v1")||"null");if(x&&catalog.some(o=>o.id===x.op&&o.levels.some(l=>l.id===x.level)))last=x}catch{}
@@ -149,13 +201,14 @@ function buildQueue(level,count){
    let status=answerPhase?(modeInput?(isCorrect?"○ せいかい！":"つぎは できるよ！"):"こたえ"):"もんだい";
    const hint=item.hint;
    const dots=shownHint&&hasHint?'<div class="dots" aria-label="数図">'+Array.from({length:hint.a+ (hint.type==="add"?hint.b:0)},(_,i)=>'<span class="dot '+(hint.type==="add"?(i>=hint.a?"second":""):(i>=hint.a-hint.b?"removed":""))+'"></span>').join("")+'</div>':"";
-   const keypad=modeInput&&!answerPhase?'<div class="answer-entry"><label for="answer-input">こたえ</label><input id="answer-input" autocomplete="off" inputmode="none" maxlength="18" value="'+safe(typed)+'" placeholder="'+(item.answer.includes(",")?"商,あまり":item.answer.includes("/")?"分子/分母":"？")+'" aria-label="こたえ"><p class="small">'+(item.answer.includes(",")?'例：7,1（7 あまり 1）':item.answer.includes("/")?'例：2/3（3分の2）':"数字を 入れよう")+'</p></div><div class="keypad">'+["7","8","9","4","5","6","1","2","3","0",...(item.prompt.includes(".")||level.id.startsWith("decimal")?["."]:[]),...(item.prompt.includes("/")?["/"]:[])].map(n=>b("key",n,"key",n)).join("")+(item.answer.includes(",")?b("key","あまり","key comma",","):"")+b("erase","⌫ けす","key erase")+b("check","こたえあわせ","primary check")+'</div>':"";
+   const keypad=modeInput?'<div class="answer-entry"><label for="answer-input">こたえ</label><input id="answer-input" autocomplete="off" inputmode="none" maxlength="18" '+(answerPhase?"disabled ":"")+'value="'+safe(typed)+'" placeholder="'+(item.answer.includes(",")?"商,あまり":item.answer.includes("/")?"分子/分母":"？")+'" aria-label="こたえ"><p class="small">'+(item.answer.includes(",")?'例：7,1（7 あまり 1）':item.answer.includes("/")?'例：2/3（3分の2）':"数字を 入れよう")+'</p></div><div class="keypad">'+["7","8","9","4","5","6","1","2","3","0",...(item.prompt.includes(".")||level.id.startsWith("decimal")?["."]:[]),...(item.prompt.includes("/")?["/"]:[])].map(n=>b("key",n,"key",n,answerPhase?"disabled":"")).join("")+(item.answer.includes(",")?b("key","あまり","key comma",",",answerPhase?"disabled":""):"")+b("erase","⌫ けす","key erase","",answerPhase?"disabled":"")+b(answerPhase?"advance":"check",answerPhase?(index===total-1?"おわり →":"つぎへ →"):"こたえあわせ","primary check")+'</div>':"";
    app.innerHTML='<div class="play-meta"><span class="category">'+op.name+' ／ '+level.name+'</span><strong>'+ (index+1)+' / '+total+' もん</strong></div><div class="progress" role="progressbar" aria-label="もんだいの 進みぐあい" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(index+(answerPhase?1:0))+'"><span style="width:'+100*(index+(answerPhase?1:0))/total+'%"></span></div>'+
-    '<section class="problem '+(item.prompt.length>17?"very-long":item.prompt.length>12?"long":"")+'"><p class="status" aria-live="polite">'+status+'</p><h1 tabindex="-1" class="equation">'+safe(item.prompt)+'</h1>'+
-    (answerPhase?'<div class="solution '+(item.answer.includes(",")?"remainder":"")+'" aria-live="polite">'+safe(pretty(item.answer))+'</div>'+(modeInput&&!isCorrect?'<p class="your-answer">きみの こたえ：'+safe(pretty(submitted))+'</p>':""):"")+
-    dots+(hasHint?b("hint",shownHint?"ヒントを とじる":"● 数図の ヒント","secondary hint"):"")+'</section>'+
+    '<section class="problem '+(modeInput?"input-problem ":"")+(queue.some(x=>x.answer.includes(","))?"remainder-problem":"")+'"'+sessionSizing()+'><p class="status" aria-live="polite">'+status+'</p><h1 tabindex="-1" class="equation">'+safe(item.prompt)+'</h1>'+
+    '<div class="answer-slot"><div class="solution" aria-live="polite"'+(answerPhase?'':' aria-hidden="true"')+'>'+ (answerPhase?safe(pretty(item.answer)):"")+'</div></div>'+
+    (modeInput?'<p class="your-answer">'+(answerPhase&&!isCorrect?'きみの こたえ：'+safe(pretty(submitted)):"")+'</p>':"")+'</section>'+
     keypad+
-    (modeAuto?'<div class="play-controls">'+b("pause",paused?"▶ さいかい":"Ⅱ いちじていし","secondary")+b("advance",answerPhase?"つぎへ →":"こたえを みる","primary")+'</div>':modeInput&&!answerPhase?"":b("advance",answerPhase?(index===total-1?"おわり →":"つぎへ →"):"こたえを みる","primary play-action"))+
+    (modeAuto?'<div class="play-controls">'+b("pause",paused?"▶ さいかい":"Ⅱ いちじていし","secondary")+b("advance",answerPhase?"つぎへ →":"こたえを みる","primary")+'</div>':modeInput?"":b("advance",answerPhase?(index===total-1?"おわり →":"つぎへ →"):"こたえを みる","primary play-action"))+
+    (settings.hint&&item.hint&&!modeAuto?'<div class="hint-area">'+(hasHint?b("hint",shownHint?"ヒントを とじる":"● 数図の ヒント","secondary hint"):"")+dots+'</div>':"")+
     '<p class="small keyboard">'+(modeInput?"キーボード：数字・Enter でも操作できます。":"キーボード：Space または Enter で進めます。")+'</p>';
   }else{
    const scored=settings.mode==="input";
