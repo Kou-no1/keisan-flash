@@ -56,7 +56,10 @@ body[data-screen=play] .nav{min-height:45px}
  body[data-screen=play] .problem{padding:8px 12px;min-height:0;--question-size:clamp(32px,8vw,90px);--answer-size:clamp(45px,8vw,90px);gap:6px}
  body[data-screen=play] .problem.remainder-problem{--answer-size:clamp(32px,6vw,70px)}
 }
-</style></head>
+</style>
+<link rel="stylesheet" href="https://manabitane.jp/portal/share.css">
+<script async src="https://manabitane.jp/portal/share.js"></script>
+</head>
 <body><header><div class="header-inner"><button id="brand" class="brand" type="button" aria-label="けいさんフラッシュ ホーム"><span class="mark" aria-hidden="true">⚡</span><span class="brand-text">けいさんフラッシュ<small>まなびたね</small></span></button><button id="full" class="full" type="button">⛶ 全画面</button></div></header><div class="shell"><nav class="nav" aria-label="れんしゅうの ステップ"><button id="back" class="back" type="button" hidden>‹ もどる</button><div id="trail" class="trail"></div></nav><main id="app"></main></div><footer>まなびたね ｜ けいさんフラッシュ v1.0.1</footer><div id="toast" role="status"></div><script>function buildCatalog(){
  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
@@ -184,7 +187,8 @@ function buildQueue(level,count){
    app.innerHTML=h("なにを れんしゅうする？","やりたい けいさんを えらぼう。")+
     '<div class="operations">'+catalog.slice(0,4).map(o=>b("op",'<span class="op-symbol">'+o.symbol+'</span><span class="op-name">'+o.name+'</span><span class="chev" aria-hidden="true">›</span>',"op-button",o.id,'style="--op:'+o.color+';--op-pale:'+o.pale+'"')).join("")+'</div>'+
     b("op",'<span>はってん</span><span class="subtext">小数・分数・まぜまぜ</span><span class="chev" aria-hidden="true">›</span>',"advanced-button","advanced")+
-    (oldLevel?b("resume",'<span>↻ 前回と おなじ せってい</span><span class="subtext">'+old.name+' ／ '+oldLevel.name+'</span>',"resume"):"");
+    (oldLevel?b("resume",'<span>↻ 前回と おなじ せってい</span><span class="subtext">'+old.name+' ／ '+oldLevel.name+'</span>',"resume"):"")+
+    '<button type="button" class="mb-share" data-share-url="https://manabitane.jp/keisan-flash/" data-share-title="けいさんフラッシュ" data-share-kind="material" hidden>この教材を共有</button>';
   }else if(screen==="levels"){
    const regular=op.levels.filter(l=>!l.id.startsWith("dan")),dans=op.levels.filter(l=>l.id.startsWith("dan"));
    const choice=l=>b("level",'<span class="level-name">'+l.name+'</span><span class="example">'+l.example+'</span><span class="chev" aria-hidden="true">›</span>',"level-button",l.id);
