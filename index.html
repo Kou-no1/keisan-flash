@@ -56,8 +56,8 @@ body[data-screen=play] .nav{min-height:45px}
  body[data-screen=play] .problem{padding:8px 12px;min-height:0;--question-size:clamp(32px,8vw,90px);--answer-size:clamp(45px,8vw,90px);gap:6px}
  body[data-screen=play] .problem.remainder-problem{--answer-size:clamp(32px,6vw,70px)}
 }
-</style></head>
-<body><header><div class="header-inner"><button id="brand" class="brand" type="button" aria-label="けいさんフラッシュ ホーム"><span class="mark" aria-hidden="true">⚡</span><span class="brand-text">けいさんフラッシュ<small>まなびたね</small></span></button><button id="full" class="full" type="button">⛶ 全画面</button></div></header><div class="shell"><nav class="nav" aria-label="れんしゅうの ステップ"><button id="back" class="back" type="button" hidden>‹ もどる</button><div id="trail" class="trail"></div></nav><main id="app"></main></div><footer>まなびたね ｜ けいさんフラッシュ v1.0.1</footer><div id="toast" role="status"></div><script>function buildCatalog(){
+</style><style>.manabitane-home-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .75em;background:#fffdf8;color:#253447;font:600 14px/1.5 system-ui,sans-serif;text-decoration:underline}.manabitane-home-link:focus-visible{outline:3px solid #974413;outline-offset:-3px}@media print{.manabitane-home-link{display:none!important}}</style></head>
+<body><a href="https://manabitane.jp/" referrerpolicy="no-referrer" class="manabitane-home-link">まなびたね公式トップ</a><header><div class="header-inner"><button id="brand" class="brand" type="button" aria-label="けいさんフラッシュ ホーム"><span class="mark" aria-hidden="true">⚡</span><span class="brand-text">けいさんフラッシュ<small>まなびたね</small></span></button><button id="full" class="full" type="button">⛶ 全画面</button></div></header><div class="shell"><nav class="nav" aria-label="れんしゅうの ステップ"><button id="back" class="back" type="button" hidden>‹ もどる</button><div id="trail" class="trail"></div></nav><main id="app"></main></div><footer>まなびたね ｜ けいさんフラッシュ v1.0.1</footer><div id="toast" role="status"></div><script>function buildCatalog(){
  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
  const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
  const frac=(a,b)=>{const g=gcd(a,b);return b===g?String(a/g):a/g+"/"+b/g};
